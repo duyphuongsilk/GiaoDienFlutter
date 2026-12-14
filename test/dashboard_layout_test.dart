@@ -5,6 +5,12 @@ import 'package:flutterlearning/Responsive Dashboard/Screens/DSKH/Models/DSKH_Mo
 import 'package:flutterlearning/Responsive Dashboard/Screens/DSKH/Widgets/DSKHDetailPanel.dart';
 
 void main() {
+  test('formats customer currency and dates according to the spec', () {
+    expect(formatVnd(1300000), '1.300.000 đ');
+    expect(formatVnd(0), '0 đ');
+    expect(formatCustomerDate(DateTime(2026, 12, 3)), '03/12/2026');
+  });
+
   testWidgets('customer detail card is centered and capped at 700px', (
     tester,
   ) async {
@@ -14,20 +20,22 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
 
     await tester.pumpWidget(
-      MaterialApp(home: DSKHDetailPanel(dskh: DSKHS.first)),
+      MaterialApp(home: DSKHDetailPanel(customer: sampleCustomers.first)),
     );
     await tester.pumpAndSettle();
 
     final card =
         find
             .ancestor(
-              of: find.text('\$ 3.000.000'),
+              of: find.text('3.000.000 đ'),
               matching: find.byType(Container),
             )
             .first;
 
     expect(tester.getSize(card).width, 700);
     expect(tester.getCenter(card).dx, closeTo(600, 1));
+    expect(find.text('Buôn Ol, Đắk Drô, Krông Nô, Đắk Nông'), findsOneWidget);
+    expect(find.text('0972244248, 0889414789'), findsOneWidget);
   });
 
   testWidgets('search hint follows the selected menu item', (tester) async {

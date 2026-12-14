@@ -17,7 +17,7 @@ class DSKHScreen extends StatefulWidget {
 }
 
 class _DSKHScreenState extends State<DSKHScreen> {
-  int selectedDSKH = 0;
+  int selectedCustomerIndex = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -36,14 +36,14 @@ class _DSKHScreenState extends State<DSKHScreen> {
   // ============================================================
 
   Widget _buildLaptopLayout() {
-    return KhungDanhSachChiTietDesktop<DSKH>(
-      items: DSKHS,
+    return KhungDanhSachChiTietDesktop<Customer>(
+      items: sampleCustomers,
 
-      selectedIndex: selectedDSKH,
+      selectedIndex: selectedCustomerIndex,
 
       onItemSelected: (index) {
         setState(() {
-          selectedDSKH = index;
+          selectedCustomerIndex = index;
         });
       },
 
@@ -54,20 +54,20 @@ class _DSKHScreenState extends State<DSKHScreen> {
         onExpand: () {},
       ),
 
-      itemBuilder: (context, dskh, index) {
+      itemBuilder: (context, customer, index) {
         return DSKHListItem(
-          dskh: dskh,
-          selected: index == selectedDSKH,
+          customer: customer,
+          selected: index == selectedCustomerIndex,
           onTap: () {
             setState(() {
-              selectedDSKH = index;
+              selectedCustomerIndex = index;
             });
           },
         );
       },
 
-      detailBuilder: (context, dskh) {
-        return DSKHDetailPanel(dskh: dskh);
+      detailBuilder: (context, customer) {
+        return DSKHDetailPanel(customer: customer);
       },
     );
   }
@@ -77,35 +77,35 @@ class _DSKHScreenState extends State<DSKHScreen> {
   // ============================================================
 
   Widget _buildMobileLayout() {
-    return KhungDanhSachChiTietMobile<DSKH>(
-      items: DSKHS,
+    return KhungDanhSachChiTietMobile<Customer>(
+      items: sampleCustomers,
 
-      selectedIndex: selectedDSKH,
+      selectedIndex: selectedCustomerIndex,
 
       onItemSelected: (index) {
         setState(() {
-          selectedDSKH = index;
+          selectedCustomerIndex = index;
         });
       },
 
-      detailTabTitle: (dskh) {
-        return '${dskh.TEN_KH} - ${dskh.SDT}';
+      detailTabTitle: (customer) {
+        return '${customer.name} - ${customer.phoneNumbers.join(', ')}';
       },
 
       listHeader: _buildMobileHeader(),
 
       detailActionBar: _buildMobileDetailActionBar(),
 
-      itemBuilder: (context, dskh, index, onTap) {
+      itemBuilder: (context, customer, index, onTap) {
         return DSKHListItem(
-          dskh: dskh,
-          selected: index == selectedDSKH,
+          customer: customer,
+          selected: index == selectedCustomerIndex,
           onTap: onTap,
         );
       },
 
-      detailBuilder: (context, dskh) {
-        return DSKHDetailPanel(dskh: dskh, showHeader: false);
+      detailBuilder: (context, customer) {
+        return DSKHDetailPanel(customer: customer, showHeader: false);
       },
     );
   }
@@ -163,22 +163,22 @@ class _DSKHScreenState extends State<DSKHScreen> {
       // ==========================================================
       // ACTION CHUNG
       // ==========================================================
-      previousEnabled: selectedDSKH > 0,
+      previousEnabled: selectedCustomerIndex > 0,
 
-      nextEnabled: selectedDSKH < DSKHS.length - 1,
+      nextEnabled: selectedCustomerIndex < sampleCustomers.length - 1,
 
       onPrevious: () {
-        if (selectedDSKH > 0) {
+        if (selectedCustomerIndex > 0) {
           setState(() {
-            selectedDSKH--;
+            selectedCustomerIndex--;
           });
         }
       },
 
       onNext: () {
-        if (selectedDSKH < DSKHS.length - 1) {
+        if (selectedCustomerIndex < sampleCustomers.length - 1) {
           setState(() {
-            selectedDSKH++;
+            selectedCustomerIndex++;
           });
         }
       },
