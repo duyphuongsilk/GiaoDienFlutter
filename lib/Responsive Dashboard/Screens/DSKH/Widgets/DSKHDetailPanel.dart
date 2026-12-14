@@ -88,8 +88,8 @@ class DSKHDetailPanel extends StatelessWidget {
           _detailRow('Ngày sinh', customer.birthDate),
           _detailRow('Địa chỉ', customer.address),
           _detailRow('Nợ đầu kỳ', formatVnd(customer.openingDebtVnd)),
-          _detailRow('Ghi chú', customer.note),
           _detailRow('Ngày tạo', formatCustomerDate(customer.createdAt)),
+          _detailRow('Ghi chú', customer.note),
 
           const SizedBox(height: 24),
 
