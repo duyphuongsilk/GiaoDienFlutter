@@ -3,16 +3,16 @@ import '../Models/DSKH_Model.dart';
 import 'DSKHListItem.dart';
 
 class DSKHListPanel extends StatelessWidget {
-  final List<DSKH> DSKHS;
+  final List<Customer> customers;
   final int selectedIndex;
-  final ValueChanged<int> onDSKHSelected;
+  final ValueChanged<int> onCustomerSelected;
   final bool showHeader;
 
   const DSKHListPanel({
     super.key,
-    required this.DSKHS,
+    required this.customers,
     required this.selectedIndex,
-    required this.onDSKHSelected,
+    required this.onCustomerSelected,
     this.showHeader = true,
   });
 
@@ -29,12 +29,12 @@ class DSKHListPanel extends StatelessWidget {
 
           Expanded(
             child: ListView.builder(
-              itemCount: DSKHS.length,
+              itemCount: customers.length,
               itemBuilder: (context, index) {
                 return DSKHListItem(
-                  dskh: DSKHS[index],
+                  customer: customers[index],
                   selected: index == selectedIndex,
-                  onTap: () => onDSKHSelected(index),
+                  onTap: () => onCustomerSelected(index),
                 );
               },
             ),
